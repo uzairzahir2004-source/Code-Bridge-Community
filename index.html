@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Bridge Community</title>
+    <meta name="description" content="Code Bridge Community helps beginners and aspiring developers learn web development, build projects, and grow together through internships and mentorship.">
+    <!-- Basic Content Security Policy for static hosting; set stronger headers on server when deployed -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' https://cdnjs.cloudflare.com https://chart.googleapis.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' https:;">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <!-- Optional libs for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="certificate.js"></script>
+</head>
+<body>
+    <header>
+        <a href="#home" class="logo">
+            <img src="logo.png" alt="Code Bridge Community Logo">
+            <span>CodeBridge</span>
+        </a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#benefits">Benefits</a>
+            <a href="#courses">Courses</a>
+            <a href="#join">Join</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Web Development Internship Community</p>
+                <h1>Learn, Build, and Grow with <span>Code Bridge Community</span></h1>
+                <p class="hero-text">A modern community for beginners and aspiring developers who want to improve their coding skills, create real projects, and prepare for internships and careers in tech.</p>
+                <div class="hero-actions">
+                    <a href="https://whatsapp.com/channel/0029VbDKpv42v1IpUmLblr2I" target="_blank" rel="noopener noreferrer" class="primary-btn"><i class="fab fa-whatsapp"></i> Join WhatsApp Channel</a>
+                    <a href="#about" class="secondary-btn">Explore Community</a>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <strong>100+</strong>
+                        <span>Active Learners</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>24/7</strong>
+                        <span>Support & Updates</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong>Hands-on</strong>
+                        <span>Project Learning</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-panel">
+                <div class="panel-badge"><i class="fas fa-star"></i> Community Spotlight</div>
+                <h3>What makes us special</h3>
+                <ul>
+                    <li><i class="fas fa-check-circle"></i> Beginner-friendly guidance</li>
+                    <li><i class="fas fa-check-circle"></i> Weekly learning motivation</li>
+                    <li><i class="fas fa-check-circle"></i> Real project opportunities</li>
+                    <li><i class="fas fa-check-circle"></i> Internship preparation support</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <div class="section-heading">
+                <p class="eyebrow">About us</p>
+                <h2>Why this community exists</h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Beginner Friendly</h3>
+                    <p>We welcome new learners with simple guidance, resources, and a positive environment.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-project-diagram"></i>
+                    <h3>Hands-On Learning</h3>
+                    <p>Members work on practical web development tasks and small real-world projects.</p>
+                </div>
+                <div class="about-card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Career Growth</h3>
+                    <p>We help each other build portfolios, confidence, and opportunities for internships.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="benefits" class="section alt-bg">
+            <div class="section-heading">
+                <p class="eyebrow">Community pillars</p>
+                <h2>What you will gain</h2>
+            </div>
+            <div class="card-container">
+                <div class="card">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Learn</h3>
+                    <p>Improve your skills in HTML, CSS, JavaScript, and modern web tools.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-code"></i>
+                    <h3>Build</h3>
+                    <p>Create projects that strengthen your portfolio and confidence.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-users"></i>
+                    <h3>Connect</h3>
+                    <p>Meet developers, mentors, and students who share the same goals.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-trending-up"></i>
+                    <h3>Grow</h3>
+                    <p>Discover internship opportunities and take your first step into tech.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="courses" class="section">
+            <div class="section-heading">
+                <p class="eyebrow">Courses & Certificates</p>
+                <h2>Internship-ready course tracks</h2>
+            </div>
+            <div class="card-container">
+                <div class="card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>Web Development</h3>
+                    <p>Build modern websites using HTML, CSS, JavaScript and responsive design.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-brain"></i>
+                    <h3>Machine Learning</h3>
+                    <p>Learn data modeling, algorithms, and real ML projects for practical skills.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-python"></i>
+                    <h3>Python</h3>
+                    <p>Master Python programming for scripting, automation, and application development.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-robot"></i>
+                    <h3>AI Engineering</h3>
+                    <p>Explore AI systems, tools, and workflows to launch intelligent applications.</p>
+                </div>
+            </div>
+            <p class="course-note">Each course comes with internship support and a completion certificate to help you grow your career.</p>
+        </section>
+
+        <section id="certificate" class="section alt-bg">
+            <div class="section-heading">
+                <p class="eyebrow">Certificates</p>
+                <h2>Official Internship Certificate</h2>
+            </div>
+
+            <div class="certificate-wrapper">
+                <div class="certificate-preview locked" id="certificatePreview">
+                    <!-- Certificate will be rendered here (locked until payment) -->
+                    <div class="cert-overlay">Locked — payment required</div>
+                    <div class="cert-skeleton">
+                        <h3>INTERNSHIP CERTIFICATE</h3>
+                        <p class="cert-name">Your Name</p>
+                        <p class="cert-dates">DD MMM YYYY - DD MMM YYYY</p>
+                        <p class="cert-duration">3 months internship</p>
+                    </div>
+                </div>
+
+                <div class="certificate-actions">
+                    <h3>How to unlock</h3>
+                    <p>Pay <strong>PKR 2500</strong> via EasyPaisa / IBAN:</p>
+                    <pre class="payment-iban">IBAN: PK12TMFB0000000069729056</pre>
+                    <p>After payment, enter your details and the transaction ID below to unlock and download your certificate.</p>
+
+                    <form id="unlockForm">
+                        <label>Full name</label>
+                        <input type="text" id="studentName" required placeholder="Your full name">
+
+                        <label>Start date</label>
+                        <input type="date" id="startDate" required>
+
+                        <label>End date</label>
+                        <input type="date" id="endDate" required>
+
+                        <label>Payment transaction ID</label>
+                        <input type="text" id="txnId" required placeholder="Transaction / reference ID">
+
+                        <button type="submit" class="primary-btn">Verify Payment & Unlock</button>
+                    </form>
+
+                    <p class="small-note">After verification, you'll be able to download a personalized certificate PDF. Each certificate includes a QR code for online verification.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="join" class="section join-section">
+            <h2>Ready to be part of the journey?</h2>
+            <p>Join the WhatsApp channel and stay updated with learning resources, project ideas, and community updates.</p>
+            <a href="https://whatsapp.com/channel/0029VbDKpv42v1IpUmLblr2I" target="_blank" rel="noopener noreferrer" class="primary-btn"><i class="fab fa-whatsapp"></i> Join Now</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Code Bridge Community</p>
+        <p>Built for learners, builders, and future developers.</p>
+    </footer>
+</body>
+</html>

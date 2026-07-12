@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Verify Certificate - Code Bridge Community</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo"><span>CodeBridge</span></a>
+  </header>
+  <main style="padding:120px 8%; text-align:center;">
+    <h1>Certificate Verification</h1>
+    <div id="result" style="margin-top:28px;"></div>
+  </main>
+
+  <script>
+    function qs(id){ return document.getElementById(id); }
+    function getQuery(){ return new URLSearchParams(location.search); }
+    const q = getQuery();
+    const id = q.get('id');
+    const out = qs('result');
+    // Configure issuer link (change to your Google profile or Drive folder)
+    const ISSUER_URL = 'https://profiles.google.com/your-google-id-or-drive-folder';
+    if(!id){ out.innerHTML = '<p>No certificate id provided.</p>'; }
+    else{
+      fetch('http://localhost:8001/api/certificates/' + encodeURIComponent(id))
+        .then(function(res){ return res.json(); })
+        .then(function(data){
+          if(!data.ok){ out.innerHTML = '<p>Certificate not found or not yet issued.</p>'; return; }
+          const cert = data.certificate;
+          const txnDisplay = cert.payment_ref ? (cert.payment_ref.length > 6 ? '****' + cert.payment_ref.slice(-6) : cert.payment_ref) : '—';
+          out.innerHTML = `
+            <div class="card" style="max-width:720px; margin:0 auto; text-align:left; padding:20px;">
+              <h2>Certificate ID: ${cert.id}</h2>
+              <p><strong>Name:</strong> ${cert.name}</p>
+              <p><strong>Duration:</strong> ${cert.start_date} to ${cert.end_date} (3 months)</p>
+              <p><strong>Payment reference:</strong> ${txnDisplay}</p>
+              <p><strong>Issued:</strong> ${new Date(cert.issued_at).toLocaleString()}</p>
+              <p style="margin-top:12px; color:#2dd4bf;"><strong>Verified by Code Bridge Community</strong></p>
+              <p><strong>Issuer:</strong> <a href="${ISSUER_URL}" target="_blank" rel="noopener noreferrer">${ISSUER_URL}</a></p>
+              <p style="margin-top:10px; font-size:0.9rem; color:#94a3b8;">This verification page reads from the Python backend and confirms that the certificate exists in the Code Bridge Community record.</p>
+            </div>
+          `;
+        })
+        .catch(function(){ out.innerHTML = '<p>Could not reach the Python verification server.</p>'; });
+    }
+  </script>
+</body>
+</html>
